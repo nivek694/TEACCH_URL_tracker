@@ -23,7 +23,10 @@ def open_window(url) -> None:
 Convert the newline seperated list found in url_source into a list of strings
 '''
 def get_urls(url_source) -> list:
-    pass
+    with open(url_source) as file:
+        lines = [line.rstrip() for line in file]
+
+    return lines
 
 
 '''
@@ -34,8 +37,8 @@ def __main__():
 
     #read urls.txt and convert it into a list of urls to open
 
-    #url_list = get_urls(url_source)
-    url_list = test_list
+    url_list = get_urls(url_source)
+    #url_list = test_list
 
     #itterate through the list, opening all strings into a new window
     
