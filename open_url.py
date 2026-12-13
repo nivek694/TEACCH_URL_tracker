@@ -1,6 +1,8 @@
 #imports
 import webbrowser
 import pyautogui
+import tkinter
+from tkinter import ttk
 
 
 
@@ -12,11 +14,21 @@ test_url = "https:www.google.com"
 
 test_list = ["www.google.com", "www.youtube.com"]
 
+global url_list
+global root
+
+
 '''
 Opens a window with the requested url
 '''
-def open_window(url) -> None:
-    webbrowser.open(url=url, new = 2)
+def open_window() -> None:
+    global url_list
+    global root
+    if len(url_list) > 0:
+        webbrowser.open(url=url_list.pop(0), new = 2)
+    else:
+        root.quit()
+
 
 
 '''
@@ -33,18 +45,34 @@ def get_urls(url_source) -> list:
 When opened, a window opens. This window has a button which, when pressed, opens a chrome tap
 '''
 def __main__():
-    pass
+    global url_list
+    global root
 
     #read urls.txt and convert it into a list of urls to open
-
+    
     url_list = get_urls(url_source)
     #url_list = test_list
 
-    #itterate through the list, opening all strings into a new window
+    #create GUI element
+    root = tkinter.Tk()
+
+    root.geometry("150x100")
+
+    frm = ttk.Frame(root, padding=10)
+
+    frm.grid()
+
+    new_window_button = ttk.Button(frm, text="Open next webpage", command=open_window).grid(column=0, row=0)
     
-    for i in url_list:
-        open_window(i)
-        input()
+
+
+    
+
+    
+
+    #itterate through the list, opening all strings into a new window
+    root.mainloop()
+        
 
 
 
