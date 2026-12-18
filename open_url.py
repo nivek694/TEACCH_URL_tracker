@@ -1,6 +1,5 @@
 #imports
 import webbrowser
-import pyautogui
 import tkinter
 from tkinter import ttk
 
